@@ -34,4 +34,4 @@ Design and code is completely written by WebScale and development team.
 
  - Design and Code is Copyright &copy; <a href="https://webscale.pl/" target="_blank">WebScale</a>
  - Licensed cover under [MIT]
- - Distributed by <a href="https://themewagon.com" target="_blank">ThemeWagon</a>
+ target="_blank">ThemeWagon</a>
