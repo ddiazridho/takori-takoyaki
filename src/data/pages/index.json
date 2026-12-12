@@ -1,17 +1,41 @@
 {
   "seo": {
-    "title": "Nova, strony internetowe dla ambitnych marek",
-    "description": "Tworzymy nowoczesne strony internetowe, które wzmacniają wizerunek, przyciągają klientów i wspierają rozwój biznesu."
+    "title": "Takori Takoyaki Semarang, luar renyah, dalam lembut",
+    "description": "Takoyaki bersertifikat halal di Semarang. Luar renyah, dalam lembut, dengan 8 varian isi. Outlet di Taman Tirto Agung (Banyumanik) dan Gemah (Tembalang)."
   },
-  "heading": "Nowe możliwości dla ambitnych marek",
+  "heading": "Takori Takoyaki Semarang",
   "sections": [
-    { "id": "navbar", "variant": "floating" },
-    { "id": "hero", "variant": "nova" },
-    { "id": "portfolio", "variant": "nova" },
-    { "id": "novaServices", "variant": "default" },
-    { "id": "novaTeam", "variant": "default" },
-    { "id": "faq3", "variant": "default" },
-    { "id": "testimonials", "variant": "v2" },
-    { "id": "footer", "variant": "nova" }
+    {
+      "id": "navbar",
+      "variant": "floating"
+    },
+    {
+      "id": "hero",
+      "variant": "nova"
+    },
+    {
+      "id": "portfolio",
+      "variant": "nova"
+    },
+    {
+      "id": "novaServices",
+      "variant": "default"
+    },
+    {
+      "id": "novaTeam",
+      "variant": "default"
+    },
+    {
+      "id": "faq3",
+      "variant": "default"
+    },
+    {
+      "id": "testimonials",
+      "variant": "v2"
+    },
+    {
+      "id": "footer",
+      "variant": "nova"
+    }
   ]
 }

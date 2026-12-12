@@ -6,17 +6,17 @@ import Text from "@components/ui/atoms/Text.astro";
 import Icon from "@components/ui/atoms/Icon.astro";
 import jsonData from "@data/sections/nova-services.json";
 
-type Service = { number: string; icon?: string; title: string; description: string };
-interface Props { id?: string; locale?: "en" | "pl"; title?: string; description?: string; linkLabel?: string; linkHref?: string; items?: Service[]; class?: string; }
+type Service = { number: string; icon?: string; title: string; description: string; href?: string };
+interface Props { id?: string; locale?: string; title?: string; description?: string; linkLabel?: string; linkHref?: string; items?: Service[]; class?: string; }
 const props = Astro.props as Props;
 const title = props.title ?? jsonData.title;
 const description = props.description ?? jsonData.description;
 const linkLabel = props.linkLabel ?? jsonData.linkLabel;
 const linkHref = props.linkHref ?? jsonData.linkHref;
-const items = props.items ?? jsonData.items;
+const items: Service[] = props.items ?? jsonData.items;
 ---
 
-<Section id={props.id ?? (props.locale === "pl" ? "uslugi" : "services")} tone="page" class:list={["services-section", props.class]}>
+<Section id={props.id ?? "outlet"} tone="page" class:list={["services-section", props.class]}>
   <Container class="w-full max-w-none px-[clamp(1.5rem,5vw,5rem)]">
     <div class="nova-services-intro">
       <div>
@@ -32,9 +32,11 @@ const items = props.items ?? jsonData.items;
         </a>
       </div>
     </div>
-    <div class="nova-services-grid">
-      {items.map((item) => (
-        <article class="nova-service-card ui-card-interactive group cursor-pointer transition-[background-color,border-color,box-shadow,transform] duration-300 ease-out hover:border-brand-accent hover:bg-brand-accent/10 motion-reduce:transition-none">
+    <div class="nova-services-grid" style={`--service-cols: ${Math.min(4, Math.max(1, items.length))}`}>
+      {items.map((item) => {
+        const Card = item.href ? "a" : "article";
+        return (
+        <Card href={item.href} target={item.href ? "_blank" : undefined} rel={item.href ? "noopener noreferrer" : undefined} class="nova-service-card ui-card-interactive group cursor-pointer transition-[background-color,border-color,box-shadow,transform] duration-300 ease-out hover:border-brand-accent hover:bg-brand-accent/10 motion-reduce:transition-none">
           <div class="nova-service-icon transition-[background-color,border-color,color] duration-300 group-hover:border-brand-accent group-hover:bg-brand-accent group-hover:text-brand-dark motion-reduce:transition-none" aria-hidden="true">
             <Icon name={item.icon ?? "sparkle"} />
           </div>
@@ -51,8 +53,9 @@ const items = props.items ?? jsonData.items;
               <Icon name="arrow-up-right" class="absolute inset-0 size-4 -translate-x-[140%] translate-y-[140%] transition-transform duration-300 ease-out group-hover:translate-x-0 group-hover:translate-y-0 motion-reduce:transition-none" />
             </span>
           </span>
-        </article>
-      ))}
+        </Card>
+        );
+      })}
     </div>
   </Container>
 </Section>
@@ -93,6 +96,8 @@ const items = props.items ?? jsonData.items;
   }
 
   .nova-service-card {
+    color: inherit;
+    text-decoration: none;
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
@@ -140,9 +145,7 @@ const items = props.items ?? jsonData.items;
 
   .nova-service-title {
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    overflow-wrap: anywhere;
     font-size: clamp(0.95rem, 1.2vw, 1.125rem) !important;
     line-height: 1.2;
   }
@@ -217,7 +220,7 @@ const items = props.items ?? jsonData.items;
     }
 
     .nova-services-grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(var(--service-cols, 4), minmax(0, 1fr));
       gap: clamp(0.75rem, 1.5vw, 1.5rem);
     }
 

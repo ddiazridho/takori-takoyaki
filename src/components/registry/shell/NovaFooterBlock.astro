@@ -7,15 +7,15 @@ interface Props {
   locale?: NovaLocale;
 }
 
-const { locale = "pl" } = Astro.props as Props;
-const id = locale === "pl" ? "kontakt" : "contact";
+const { locale = "id" } = Astro.props as Props;
 const copy = getNovaCopy(locale).footer;
 const footerLinks = copy.footerLinks.map((link) => ({ ...link, href: getNovaNavigationPath(link.href, locale) }));
-const legalLinks = copy.legalLinks.map((link) => ({ ...link, href: getNovaNavigationPath(link.href, locale) }));
+type FooterLink = { label: string; href: string };
+const legalLinks = (copy.legalLinks as FooterLink[]).map((link) => ({ ...link, href: getNovaNavigationPath(link.href, locale) }));
 
 ---
 
-<footer id={id} style="background-image: url('/assets/images/t001-nova/t001-nova-cta-mountains@1920.webp')" class="relative overflow-hidden rounded-t-[var(--rounded-lg)] bg-brand-dark bg-cover bg-center bg-no-repeat text-brand-light">
+<footer id={copy.id} style={`background-image: url('${getNovaNavigationPath(copy.backgroundImage, locale)}')`} class="relative overflow-hidden rounded-t-[var(--rounded-lg)] bg-brand-dark bg-cover bg-center bg-no-repeat text-brand-light">
   <div class="absolute inset-0 bg-brand-dark/60" aria-hidden="true"></div>
   <div class="ui-container relative z-10 mx-auto grid w-[min(100%-2rem,80rem)] gap-10 py-16 pb-8 sm:py-20">
     <div class="mx-auto max-w-5xl text-center">
@@ -32,10 +32,12 @@ const legalLinks = copy.legalLinks.map((link) => ({ ...link, href: getNovaNaviga
       </div>
     </div>
     <div class="flex flex-col items-center gap-8 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
+      {legalLinks.length > 0 && (
       <nav aria-label={copy.ariaLegal} class="flex w-full flex-wrap justify-center gap-x-6 gap-y-3 sm:w-auto sm:justify-start">
         {legalLinks.map((link) => <a href={link.href} class="inline-flex min-h-11 items-center text-sm text-brand-light/80 transition-colors hover:text-brand-accent sm:min-h-0">{link.label}</a>)}
       </nav>
-      <nav aria-label={copy.ariaNavigation} class="grid w-full grid-cols-2 gap-x-6 gap-y-3 sm:flex sm:w-auto sm:flex-wrap sm:justify-start lg:justify-end">
+      )}
+      <nav aria-label={copy.ariaNavigation} class="grid w-full grid-cols-2 gap-x-6 gap-y-3 sm:ml-auto sm:flex sm:w-auto sm:flex-wrap sm:justify-start lg:justify-end">
         {footerLinks.map((link) => <a href={link.href} class="inline-flex min-h-11 items-center text-sm text-brand-light transition-colors hover:text-brand-accent sm:min-h-0">{link.label}</a>)}
       </nav>
     </div>

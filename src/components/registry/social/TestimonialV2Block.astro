@@ -14,16 +14,19 @@ const resolvedAvatarAltPrefix = avatarAltPrefix ?? fallback?.avatarAltPrefix ?? 
 const resolvedTitle = title || fallback?.title || "";
 const resolvedDescription = description || fallback?.description || "";
 const columns = [list, [...list.slice(2), ...list.slice(0, 2)], [...list.slice(1), ...list.slice(0, 1)]];
+// Durations in the CSS are tuned for three reviews; keep the same scroll speed for longer lists.
+const speedScale = Math.max(1, list.length / 3);
+const baseDurations = [14, 18, 12];
 ---
 
-<Section id={sectionId === "testimonial-v2" ? "opinie" : sectionId} tone="page" class:list={["overflow-hidden", className]}>
+<Section id={sectionId === "testimonial-v2" ? "ulasan" : sectionId} tone="page" class:list={["overflow-hidden", className]}>
   <div class="ui-container">
     <div data-motion-sequence="viewport" data-motion-profile="soft">
       <SectionHeader title={resolvedTitle} description={resolvedDescription} titleTag="h2" align="center" class="mx-auto max-w-3xl" />
       <div class="relative mx-auto mt-12 flex max-h-[720px] max-w-6xl justify-center gap-4 overflow-hidden [mask-image:linear-gradient(to_bottom,transparent,black_10%,black_90%,transparent)] md:gap-6">
       {columns.map((column, columnIndex) => (
         <div class:list={["w-full max-w-sm", columnIndex > 0 ? "hidden md:block" : ""]}>
-          <div class:list={["testimonial-v2-track flex flex-col", columnIndex === 0 ? "testimonial-v2-scroll" : columnIndex === 1 ? "testimonial-v2-scroll-slow" : "testimonial-v2-scroll-fast"]}>
+          <div class:list={["testimonial-v2-track flex flex-col", columnIndex === 0 ? "testimonial-v2-scroll" : columnIndex === 1 ? "testimonial-v2-scroll-slow" : "testimonial-v2-scroll-fast"]} style={`animation-duration: ${baseDurations[columnIndex] * speedScale}s`}>
             {[0, 1, 2].map((copyIndex) => (
               <div class="flex flex-col gap-5 pb-5" aria-hidden={copyIndex > 0 ? "true" : undefined}>
                 {column.map((item) => (

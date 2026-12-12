@@ -1,7 +1,7 @@
 {
-  "closeLabel": "Close preview",
-  "alt": "Enlarged image preview",
-  "prevLabel": "Previous image",
-  "nextLabel": "Next image",
-  "emptyLabel": "No image preview"
+  "closeLabel": "Tutup pratinjau",
+  "alt": "Pratinjau gambar",
+  "prevLabel": "Gambar sebelumnya",
+  "nextLabel": "Gambar berikutnya",
+  "emptyLabel": "Tidak ada pratinjau gambar"
 }

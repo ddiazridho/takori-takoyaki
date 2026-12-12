@@ -15,7 +15,8 @@ const noIndex = true;
 <!-- Dlaczego: 404 korzysta z globalnego shellu Layoutu (floating navbar
      jak na homepage: transparentny overlay -> fixed po scrollu). -->
 <Layout
-  title="404 - Nie znaleziono strony"
+  title={notFound.seo.title}
+  description={notFound.seo.description}
   noIndex={noIndex}
   theme={currentTemplate === "default" ? undefined : currentTemplate}
   navbarVariant="floating"
@@ -39,10 +40,10 @@ const noIndex = true;
                 </Text>
 
                 <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                    <Button href={notFound.cta1.href} variant="primary" class="w-full sm:w-auto" hoverText={notFound.cta1.hover || "Wracamy!"}>
+                    <Button href={notFound.cta1.href} variant="primary" class="w-full sm:w-auto" hoverText={notFound.cta1.hover}>
                         {notFound.cta1.label}
                     </Button>
-                    <Button href={notFound.cta2.href} variant="outline" class="w-full sm:w-auto" hoverText={notFound.cta2.hover || "Napisz do nas"}>
+                    <Button href={notFound.cta2.href} variant="outline" class="w-full sm:w-auto" hoverText={notFound.cta2.hover}>
                         {notFound.cta2.label}
                     </Button>
                 </div>

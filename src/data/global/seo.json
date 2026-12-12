@@ -1,8 +1,8 @@
 {
-  "defaultTitle": "Nova, websites for ambitious brands",
-  "defaultDescription": "We create modern websites that strengthen your image, attract clients and support business growth.",
-  "defaultOgImage": "/og-image.png",
-  "index": false,
+  "defaultTitle": "Takori Takoyaki Semarang, luar renyah, dalam lembut",
+  "defaultDescription": "Takoyaki bersertifikat halal di Semarang. Luar renyah, dalam lembut, dengan 8 varian isi. Outlet di Taman Tirto Agung (Banyumanik) dan Gemah (Tembalang).",
+  "defaultOgImage": "/og-image.jpg",
+  "index": true,
   "follow": true,
   "analytics": {
     "googleAnalyticsId": "",

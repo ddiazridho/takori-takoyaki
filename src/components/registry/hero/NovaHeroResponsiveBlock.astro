@@ -64,16 +64,14 @@ const stats = props.stats ?? fallback?.stats ?? [];
               {secondaryCTA && <Button href={secondaryCTA.href} variant="outline" size="lg" class="min-h-11 w-full font-semibold tracking-normal sm:w-auto md:text-[clamp(1rem,1.15vw,1.2rem)]">{secondaryCTA.label}</Button>}
             </div>
           </div>
-          <div class="grid grid-cols-3 items-center gap-x-3 gap-y-4 pt-6 text-[color-mix(in_oklab,var(--color-on-surface)_40%,var(--color-surface))] md:gap-x-2 md:pt-6 lg:flex lg:w-full lg:flex-nowrap lg:justify-between lg:gap-x-4 lg:gap-y-3 lg:pt-4" data-motion="fade" style="--motion-delay: 480ms">
-            <Text tag="span" variant="feature-body-sm" class="text-[0.68rem] font-medium tracking-[0.06em] opacity-[0.78] md:text-[0.72rem] lg:text-[clamp(0.8rem,0.9vw,1rem)]">{trustedBy}</Text>
-            {trustItems.map((item, index) => (
+          <div class="grid grid-cols-3 items-center gap-x-3 gap-y-4 pt-6 text-[color-mix(in_oklab,var(--color-on-surface)_40%,var(--color-surface))] md:gap-x-2 md:pt-6 lg:flex lg:w-full lg:flex-wrap lg:justify-start lg:gap-x-6 lg:gap-y-2 lg:pt-4" data-motion="fade" style="--motion-delay: 480ms">
+            <Text tag="span" variant="feature-body-sm" class="text-[0.68rem] font-medium tracking-[0.06em] opacity-[0.78] md:text-[0.72rem] lg:whitespace-nowrap lg:text-[clamp(0.8rem,0.9vw,1rem)]">{trustedBy}</Text>
+            {trustItems.map((item) => (
               <Text
                 tag="span"
                 variant="feature-body-sm"
                 class:list={[
-                  "font-heading text-[0.78rem] font-semibold tracking-[0.04em] opacity-[0.72] md:text-[0.88rem] lg:text-[clamp(1rem,1.1vw,1.15rem)]",
-                  index === 1 && "tracking-[0.12em]",
-                  index === 3 && "tracking-[0.08em]",
+                  "font-heading text-[0.78rem] font-semibold tracking-[0.04em] opacity-[0.72] md:text-[0.88rem] lg:whitespace-nowrap lg:text-[clamp(1rem,1.1vw,1.15rem)]",
                 ]}
               >{item}</Text>
             ))}
@@ -89,7 +87,7 @@ const stats = props.stats ?? fallback?.stats ?? [];
             </defs>
           </svg>
           <figure class="relative z-10 grid h-full min-w-0 place-items-center overflow-hidden [clip-path:url(#nova-responsive-photo-blob)] md:grid-rows-[minmax(0,1fr)] md:[&_picture]:block md:[&_picture]:h-full md:[&_picture]:min-h-0 md:[&_picture]:w-full md:[&_img]:w-full">
-            <SmartImage src={image} alt={imageAlt} width={900} height={1125} loading="eager" class="block h-full min-h-0 w-full object-cover object-center md:object-[center_35%] lg:object-cover" />
+            <SmartImage src={image} alt={imageAlt} width={900} height={1125} loading="eager" fetchpriority="high" class="block h-full min-h-0 w-full object-cover object-center md:object-[center_35%] lg:object-cover" />
           </figure>
         </div>
       </div>

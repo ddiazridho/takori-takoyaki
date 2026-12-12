@@ -1,33 +1,29 @@
-# Nova - Free Tailwind CSS & Astro Portfolio Website Template
+# Takori Takoyaki Semarang
 
-#### Preview
+Situs satu halaman untuk Takori Takoyaki, dibangun dari template gratis Nova (Astro + Tailwind CSS + React).
 
- - [Demo](https://themewagon.github.io/nova-astro/)
-
-#### Download
- - [Download from ThemeWagon](https://themewagon.com/themes/nova-astro/)
-
-## Getting Started
-
-1. Clone Repository
-```
-git clone https://github.com/themewagon/nova-astro.git
-```
-2. Install Dependencies
-```
-npm i
-```
-3. Run the development server:
+## Menjalankan
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # hasil di dist/
+npm run preview
 ```
+
+## Mengubah konten
+
+- Teks semua section: `src/data/i18n/nova.json`
+- Data usaha, outlet, SEO: `src/data/global/company.json`, `src/data/global/seo.json`
+- Domain situs: `site.config.mjs` (`SITE_URL`)
+- Gambar: taruh berkas asli di `content/`, jalankan `node scripts/prepare-takori-assets.mjs` lalu `npm run assets:img`
+
+Konten yang masih kurang: `research/missing-content.md`. Sumber dan lisensi aset: `ASSETS.md`.
+
+## Template
+
+- Demo: https://themewagon.github.io/nova-astro/
+- Unduh: https://themewagon.com/themes/nova-astro/
 
 ## Author 
 ```

@@ -28,6 +28,8 @@
       if (fixedHeader) {
         fixedHeader.classList.toggle('is-visible', isScrolled);
         fixedHeader.setAttribute('aria-hidden', isScrolled ? 'false' : 'true');
+        // Hidden duplicate bar must not keep focusable links in the tab order.
+        fixedHeader.inert = !isScrolled;
       }
       rafId = 0;
     });

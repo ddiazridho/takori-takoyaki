@@ -8,7 +8,7 @@ import jsonData from "@data/sections/nova-projects.json";
 import { ACTIVE_TEMPLATE } from "@config/template";
 
 type Project = { category: string; title: string; image: string; alt: string };
-interface Props { title?: string; description?: string; linkLabel?: string; linkHref?: string; items?: Project[]; class?: string; }
+interface Props { id?: string; title?: string; description?: string; linkLabel?: string; linkHref?: string; items?: Project[]; class?: string; }
 const props = Astro.props as Props;
 const fallback = ACTIVE_TEMPLATE === "nova" ? undefined : jsonData;
 const title = props.title ?? fallback?.title;
@@ -18,7 +18,7 @@ const linkHref = props.linkHref ?? fallback?.linkHref;
 const items = props.items ?? fallback?.items ?? [];
 ---
 
-<Section id="realizacje" tone="page" class:list={["relative z-[1] -mt-4 rounded-t-[var(--rounded-lg)] pb-16", props.class]}>
+<Section id={props.id ?? "menu"} tone="page" class:list={["relative z-[1] -mt-4 rounded-t-[var(--rounded-lg)] pb-16", props.class]}>
   <Container class="w-full max-w-none px-[clamp(1.5rem,5vw,5rem)]">
     <div class="projects-intro">
       <div>
