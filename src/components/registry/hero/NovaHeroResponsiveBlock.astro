@@ -8,7 +8,7 @@ import SmartImage from "@components/ui/atoms/SmartImage.astro";
 import jsonData from "@data/sections/nova-hero-wireframe.json";
 import { ACTIVE_TEMPLATE } from "@config/template";
 
-type Stat = { value: string; label: string };
+type Stat = { value: string; label?: string };
 
 interface Props {
   eyebrow?: string;
@@ -22,6 +22,7 @@ interface Props {
   image?: string;
   imageAlt?: string;
   stats?: Stat[];
+  statsLabel?: string;
   sectionId?: string;
   class?: string;
 }
@@ -39,6 +40,7 @@ const trustItems = props.trustItems ?? fallback?.trustItems ?? [];
 const image = props.image ?? fallback?.image;
 const imageAlt = props.imageAlt ?? fallback?.imageAlt ?? "";
 const stats = props.stats ?? fallback?.stats ?? [];
+const statsLabel = props.statsLabel ?? fallback?.statsLabel;
 ---
 
 <Section
@@ -64,7 +66,7 @@ const stats = props.stats ?? fallback?.stats ?? [];
               {secondaryCTA && <Button href={secondaryCTA.href} variant="outline" size="lg" class="min-h-11 w-full font-semibold tracking-normal sm:w-auto md:text-[clamp(1rem,1.15vw,1.2rem)]">{secondaryCTA.label}</Button>}
             </div>
           </div>
-          <div class="grid grid-cols-3 items-center gap-x-3 gap-y-4 pt-6 text-[color-mix(in_oklab,var(--color-on-surface)_40%,var(--color-surface))] md:gap-x-2 md:pt-6 lg:flex lg:w-full lg:flex-wrap lg:justify-start lg:gap-x-6 lg:gap-y-2 lg:pt-4" data-motion="fade" style="--motion-delay: 480ms">
+          {trustItems.length > 0 && <div class="grid grid-cols-3 items-center gap-x-3 gap-y-4 pt-6 text-[color-mix(in_oklab,var(--color-on-surface)_40%,var(--color-surface))] md:gap-x-2 md:pt-6 lg:flex lg:w-full lg:flex-wrap lg:justify-start lg:gap-x-6 lg:gap-y-2 lg:pt-4" data-motion="fade" style="--motion-delay: 480ms">
             <Text tag="span" variant="feature-body-sm" class="text-[0.68rem] font-medium tracking-[0.06em] opacity-[0.78] md:text-[0.72rem] lg:whitespace-nowrap lg:text-[clamp(0.8rem,0.9vw,1rem)]">{trustedBy}</Text>
             {trustItems.map((item) => (
               <Text
@@ -75,7 +77,7 @@ const stats = props.stats ?? fallback?.stats ?? [];
                 ]}
               >{item}</Text>
             ))}
-          </div>
+          </div>}
         </div>
 
         <div class="relative min-w-0 mb-4 h-[clamp(22rem,92vw,31rem)] md:mb-0 md:h-[clamp(30rem,62vw,38rem)] md:pb-6 md:pr-6 lg:mb-[clamp(0.75rem,1vw,1rem)] lg:h-[clamp(36rem,45vw,48rem)] lg:pb-[clamp(1rem,2vw,2rem)] lg:pr-[clamp(1.25rem,3vw,3rem)]" data-motion="fade" style="--motion-delay: 120ms">
@@ -92,13 +94,16 @@ const stats = props.stats ?? fallback?.stats ?? [];
         </div>
       </div>
 
-      <div class="hero-stats grid grid-cols-2 rounded-t-[var(--rounded-lg)] bg-brand-dark px-[clamp(1rem,3vw,2.5rem)] py-[clamp(2rem,3vw,2.5rem)] text-brand-light md:grid-cols-4" data-motion-sequence="viewport" data-motion-profile="soft">
-        {stats.map((stat) => (
-          <div class="nova-stat relative flex flex-col items-center gap-[0.35rem] px-[clamp(0.75rem,2.5vw,2rem)] py-2 text-center md:py-0">
-            <Heading tag="strong" variant="section-heading-lg" class="text-brand-accent">{stat.value}</Heading>
-            <Text tag="span" variant="feature-body-sm" class="text-inherit">{stat.label}</Text>
-          </div>
-        ))}
+      <div class="hero-stats rounded-t-[var(--rounded-lg)] bg-brand-dark px-[clamp(1rem,3vw,2.5rem)] py-[clamp(2rem,3vw,2.5rem)] text-brand-light" data-motion-sequence="viewport" data-motion-profile="soft">
+        {statsLabel && <Text tag="p" variant="accent-label" class="mb-[clamp(0.5rem,1vw,1rem)] text-center font-sans font-semibold tracking-[0.18em]">{statsLabel}</Text>}
+        <div class:list={["grid grid-cols-2 md:grid-cols-4", stats.length > 4 && "nova-stats--rows"]}>
+          {stats.map((stat) => (
+            <div class="nova-stat relative flex flex-col items-center justify-center gap-[0.35rem] px-[clamp(0.75rem,2.5vw,2rem)] py-2 text-center md:py-0">
+              <Heading tag="strong" variant="section-heading-lg" class:list={["text-brand-accent", !stat.label && "nova-stat__name"]}>{stat.value}</Heading>
+              {stat.label && <Text tag="span" variant="feature-body-sm" class="text-inherit">{stat.label}</Text>}
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </Container>
@@ -120,7 +125,7 @@ const stats = props.stats ?? fallback?.stats ?? [];
       opacity: 0.35;
     }
 
-    :global(.nova-responsive-hero) .nova-stat:nth-child(-n + 2)::after {
+    :global(.nova-responsive-hero) .nova-stat:not(:nth-last-child(-n + 2))::after {
       position: absolute;
       right: 0.75rem;
       bottom: 0;
@@ -133,11 +138,36 @@ const stats = props.stats ?? fallback?.stats ?? [];
   }
 
   @media (min-width: 768px) {
-    :global(.nova-responsive-hero) .nova-stat + .nova-stat::before {
+    :global(.nova-responsive-hero) .nova-stat:not(:nth-child(4n + 1))::before {
       position: absolute;
       inset-block: 25%;
       left: 0;
       width: 0.0625rem;
+      background-color: var(--color-brand-light);
+      content: "";
+      opacity: 0.35;
+    }
+  }
+
+  /* Name-only cells (no number): smaller type so long names fit a quarter column. */
+  :global(.nova-responsive-hero .nova-stat__name) {
+    font-size: clamp(1.25rem, 2.2vw, 2.25rem);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  /* More than one row: give rows breathing room and a divider between them. */
+  :global(.nova-responsive-hero) .nova-stats--rows .nova-stat {
+    padding-block: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  @media (min-width: 768px) {
+    :global(.nova-responsive-hero) .nova-stats--rows .nova-stat:not(:nth-last-child(-n + 4))::after {
+      position: absolute;
+      right: clamp(0.75rem, 2.5vw, 2rem);
+      bottom: 0;
+      left: clamp(0.75rem, 2.5vw, 2rem);
+      height: 0.0625rem;
       background-color: var(--color-brand-light);
       content: "";
       opacity: 0.35;

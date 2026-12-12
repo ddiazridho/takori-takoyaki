@@ -33,15 +33,19 @@
         "description": "Berawal dari hobi kuliner, kini menjadi pebisnis kuliner.",
         "primaryCTA": { "label": "Pesan Order", "href": "#pesan" },
         "secondaryCTA": { "label": "About Us", "href": "#tentang" },
-        "trustedBy": "Varian isi",
-        "trustItems": ["Keju", "Bakso cumi", "Sosis ayam", "Crabstick", "Kornet ayam", "Ayam ungkep", "Gurita", "Keju mozzarella"],
         "image": "/assets/images/takori/takoyaki-original.webp",
         "imageAlt": "Takoyaki Original Takori dengan saus, mayones, dan katsuobushi di atas talenan kayu",
+        "trustItems": [],
+        "statsLabel": "Varian isi",
         "stats": [
-          { "value": "8", "label": "Varian isi" },
-          { "value": "2", "label": "Outlet di Semarang" },
-          { "value": "[ISI]", "label": "[ISI: statistik 3]" },
-          { "value": "[ISI]", "label": "[ISI: statistik 4]" }
+          { "value": "Keju" },
+          { "value": "Bakso cumi" },
+          { "value": "Sosis ayam" },
+          { "value": "Crabstick" },
+          { "value": "Kornet ayam" },
+          { "value": "Ayam ungkep" },
+          { "value": "Gurita" },
+          { "value": "Keju mozzarella" }
         ]
       },
       "nova-projects": {

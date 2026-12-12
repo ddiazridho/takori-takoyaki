@@ -11,14 +11,6 @@ Semua slot di bawah saat ini terisi placeholder `[ISI: ...]` atau memakai solusi
 | Favicon khusus (opsional) | Sekarang memakai stempel merah 美味しい dari logo | SVG atau PNG persegi ≥512×512 |
 | Gambar Open Graph khusus (opsional) | Sekarang logo di latar krem | JPG/PNG 1200×630 |
 
-## Hero
-| Slot | Yang dibutuhkan | Format |
-|---|---|---|
-| Statistik 3 | Angka + label, mis. jumlah porsi terjual atau tahun berdiri | Angka pendek (≤6 karakter) + label ≤4 kata |
-| Statistik 4 | Angka + label | Sama seperti di atas |
-
-Statistik 1–2 sudah dari kontenmu: 8 varian isi, 2 outlet.
-
 ## Menu
 | Slot | Yang dibutuhkan | Format |
 |---|---|---|
