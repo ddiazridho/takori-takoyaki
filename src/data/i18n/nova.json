@@ -9,7 +9,7 @@
       "menu": [
         { "label": "About Us", "href": "#tentang" },
         { "label": "Menu", "href": "#menu" },
-        { "label": "Services", "href": "#outlet" },
+        { "label": "Outlet", "href": "#outlet" },
         { "label": "Review", "href": "#ulasan" }
       ],
       "cta": {
@@ -57,8 +57,8 @@
       },
       "nova-services": {
         "id": "outlet",
-        "title": "Services",
-        "description": "[ISI: deskripsi singkat outlet, mis. jam buka]",
+        "title": "Outlet",
+        "description": "Buka pukul 16.00–23.00",
         "linkLabel": "Pesan Order",
         "linkHref": "#pesan",
         "items": [
@@ -101,10 +101,10 @@
         "items": [
           { "quote": "ENAKKKK BANGETTTT... ENAKKKK BNGTT MAU NANGISSSS 😭😭😭😭😭 pokoknya enakkk bngttt", "author": "angelou_s", "initials": "A", "role": "Bintang 5 · 12/11/2026" },
           { "quote": "GILAKK SIII ASTAGAA😭😭😭 ko bisa si senenak ini?? selalu beli disini kalo bm takoyaki karena bener bener worth it bgt pls, aku suka bgt sm gurita & disini tuh aku kalo beli always yg gurita dan guritanya tu bener bener yg gede gede 😍😍😍🥺 mana murah lagi", "author": "Anonim", "initials": "A", "role": "Bintang 5 · 07/11/2026" },
-          { "quote": "REPEAT ORDER entahh yang keberapaa kalii karena emang seenak ituuuuuu. Bahkan tanpa isi an pun udah endul markendul kendul. Lavvv pokoknyaaa 😍💗💗😍", "author": "Anonim", "initials": "A", "role": "Bintang 5 · 08/10/2026" },
+          { "quote": "REPEAT ORDER entahh yang keberapaa kalii karena emang seenak ituuuuuu Bahkan tanpa isi an pun udah endul markendul kendul Lavvv pokoknyaaa 😍🩷🩷😍", "author": "Anonim", "initials": "A", "role": "Bintang 5 · 08/10/2026" },
           { "quote": "ENAKK BNGT. Udah repeat order ke satu juta kalinya di sini. Sumpil enyakk bngt, yummy tiap aku bikin SG cf aku pada nanya ssmua ini beli dimana. Akan aku rekomendasikan takori ini bahkan utk orang rumah sekalipun", "author": "Anonim", "initials": "A", "role": "Bintang 5 · 10/09/2026" },
           { "quote": "ENAK 😭😭😭 PERTAMA KALINYA CB langsh cocok. bakal langganan kalo pas kerjaaa", "author": "sabilak01", "initials": "S", "role": "Bintang 5 · 29/08/2026" },
-          { "quote": "FIRST TIME BELI DANNN SEENAK ITU MAU NANGISSSSS, BAKAL BELI LAGI SIH💗💗💗💗", "author": "zabrinasava", "initials": "Z", "role": "Bintang 5 · 28/07/2026" },
+          { "quote": "FIRST TIME BELI DANNN SEENAK ITU MAU NANGISSSSS, BAKAL BELI LAGI SIH💓💓💓💓", "author": "zabrinasava", "initials": "Z", "role": "Bintang 5 · 28/07/2026" },
           { "quote": "demi apapun ini first time beli, TERNYATA ENAAAAKKKK BGTTT, ENDYULLLL, sukakkk! fiks bakal beli trssss😻😋🫶", "author": "Anonim", "initials": "A", "role": "Bintang 5 · 10/07/2026" },
           { "quote": "Saosnya banyakkkk bgtttttt, yg Varian pedes, pedes nampol enak bgt, cakalangnya segunung ga pelit, udh abis ga kufoto :D, bsk bsk kufoto pas blm dimakan, lov u seller 💖", "author": "Anonim", "initials": "A", "role": "Bintang 5 · 03/06/2026" }
         ]
@@ -115,17 +115,18 @@
       "backgroundImage": "/assets/images/takori/takoyaki-hitam-cta.webp",
       "eyebrow": "Takori Takoyaki Semarang",
       "heading": "Pesan Order",
-      "description": "Pesan lewat WhatsApp: [ISI: nomor WhatsApp]",
+      "description": "Pesan lewat WhatsApp +62 895-1297-0467",
       "primaryLabel": "Pesan via WhatsApp",
-      "primaryHref": "https://wa.me/ISI-NOMOR-WHATSAPP",
+      "primaryHref": "https://wa.me/6289512970467",
       "secondaryLabel": "Lihat Outlet",
       "secondaryHref": "#outlet",
       "legalLinks": [],
       "footerLinks": [
         { "label": "About Us", "href": "#tentang" },
         { "label": "Menu", "href": "#menu" },
-        { "label": "Services", "href": "#outlet" },
-        { "label": "Review", "href": "#ulasan" }
+        { "label": "Outlet", "href": "#outlet" },
+        { "label": "Review", "href": "#ulasan" },
+        { "label": "Instagram", "href": "https://www.instagram.com/takori.takoyaki/" }
       ],
       "ariaLegal": "Dokumen legal",
       "ariaNavigation": "Navigasi footer",

@@ -6,11 +6,10 @@ Semua slot di bawah saat ini terisi placeholder `[ISI: ...]` atau memakai solusi
 | Slot | Yang dibutuhkan | Format |
 |---|---|---|
 | Domain situs | Domain asli untuk canonical, sitemap, dan URL OG (`site.config.mjs` → `SITE_URL`, sekarang `https://domain-belum-diisi.example/`) | URL, mis. `https://takoritakoyaki.com/` |
-| Nomor WhatsApp | Nomor untuk tombol "Pesan via WhatsApp" (sekarang `https://wa.me/ISI-NOMOR-WHATSAPP`) dan teks footer | Nomor internasional tanpa `+`/spasi, mis. `628123456789` |
+| Media sosial lain (opsional) | TikTok, Facebook, dll. (`company.json` → `socials`); Instagram sudah ada | URL profil |
 | Nomor telepon (opsional) | Untuk tombol telepon melayang dan schema JSON-LD; disembunyikan selama kosong (`src/data/global/company.json` → `phone`) | `+62 ...` |
 | Favicon khusus (opsional) | Sekarang memakai stempel merah 美味しい dari logo | SVG atau PNG persegi ≥512×512 |
 | Gambar Open Graph khusus (opsional) | Sekarang logo di latar krem | JPG/PNG 1200×630 |
-| Media sosial (opsional) | Instagram, TikTok, dll. untuk schema `sameAs` (`company.json` → `socials`) | URL profil |
 
 ## Hero
 | Slot | Yang dibutuhkan | Format |
@@ -26,10 +25,10 @@ Statistik 1–2 sudah dari kontenmu: 8 varian isi, 2 outlet.
 | Judul section | Sekarang "Menu Takori Takoyaki" (judul sementara); konfirmasi atau ganti | Teks ≤5 kata |
 | Harga / isi per porsi (opsional) | Tidak ada slot harga di template; bisa ditambahkan ke judul kartu bila diinginkan | Teks |
 
-## Services (outlet)
+## Outlet
 | Slot | Yang dibutuhkan | Format |
 |---|---|---|
-| Deskripsi section | Satu kalimat, mis. jam buka kedua outlet | ≤15 kata |
+| Hari buka (opsional) | Jam 16.00–23.00 sudah tampil; hari buka/libur belum diketahui | Teks, mis. "Setiap hari" |
 | Tautan Google Maps resmi (opsional) | Sekarang tautan pencarian Maps dari alamat | URL `maps.app.goo.gl/...` per outlet |
 
 ## About Us
@@ -53,7 +52,6 @@ Statistik 1–2 sudah dari kontenmu: 8 varian isi, 2 outlet.
 ## CTA / footer
 | Slot | Yang dibutuhkan | Format |
 |---|---|---|
-| Nomor WhatsApp | Lihat Global | — |
 | Foto latar CTA khusus (opsional) | Sekarang memakai foto Takoyaki Hitam yang digelapkan | JPG lanskap ≥1920×1080 |
 
 ## Halaman legal
