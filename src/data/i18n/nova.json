@@ -85,17 +85,6 @@
         "buttonLabel": "Pesan Order",
         "buttonHref": "#pesan"
       },
-      "faq3": {
-        "sectionId": "faq",
-        "title": "FAQ",
-        "description": "[ISI: kalimat pengantar FAQ]",
-        "tagline": "FAQ",
-        "items": [
-          { "q": "[ISI: pertanyaan 1]", "a": "[ISI: jawaban 1]" },
-          { "q": "[ISI: pertanyaan 2]", "a": "[ISI: jawaban 2]" },
-          { "q": "[ISI: pertanyaan 3]", "a": "[ISI: jawaban 3]" }
-        ]
-      },
       "testimonial-v2": {
         "sectionId": "ulasan",
         "title": "Review",

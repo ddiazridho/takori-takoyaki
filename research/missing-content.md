@@ -29,12 +29,6 @@ Semua slot di bawah saat ini terisi placeholder `[ISI: ...]` atau memakai solusi
 | Foto outlet / tim / proses masak | Sekarang memakai logo | JPG/PNG ≥1280×900, lanskap |
 | Foto avatar tim (opsional) | Slot avatar disembunyikan karena tidak ada foto | 3 foto wajah persegi ≥220×220 |
 
-## FAQ
-| Slot | Yang dibutuhkan | Format |
-|---|---|---|
-| Kalimat pengantar | Satu kalimat di bawah judul | ≤20 kata |
-| Pertanyaan & jawaban | Minimal 3 pasang (template mendukung berapa pun) | Pertanyaan ≤12 kata, jawaban 1–3 kalimat |
-
 ## Review
 | Slot | Yang dibutuhkan | Format |
 |---|---|---|
